@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-gradient">Join EarAI</h3>
+                    <p class="text-muted small">Create your account</p>
+                </div>
+
+                <div class="alert alert-light border border-info d-flex align-items-center mb-4 rounded-3 p-2">
+                    <i class="bi bi-info-circle-fill text-info me-2 fs-5"></i>
+                    <small class="text-muted lh-1">Tip: Use <strong>admin</strong> as username to get admin rights.</small>
+                </div>
+                
+                <form method="POST">
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control rounded-4" id="floatingInput" placeholder="Username" required>
+                        <label for="floatingInput">Choose Username</label>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="password" name="password" class="form-control rounded-4" id="floatingPassword" placeholder="Password" required>
+                        <label for="floatingPassword">Choose Password</label>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 py-3 mb-3 rounded-pill">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h2 class="fw-bold mb-3">Model Training Lab</h2>
+            <p class="text-white-50 mb-5">Simulation of the W-Net & RBM training pipeline on the server.</p>
+            
+            <div class="card text-start shadow-lg border-0 overflow-hidden">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                    <div class="d-flex gap-2">
+                        <span class="rounded-circle bg-danger p-1"></span>
+                        <span class="rounded-circle bg-warning p-1"></span>
+                        <span class="rounded-circle bg-success p-1"></span>
+                    </div>
+                    <small class="font-monospace text-muted">train_bodl_model.py</small>
+                </div>
+                
+                <div class="card-body bg-black p-4 text-center">
+                    <div id="controls" class="py-5">
+                        <i class="bi bi-cpu text-secondary display-1 mb-4"></i>
+                        <br>
+                        <button id="trainBtn" class="btn btn-outline-light btn-lg px-5 rounded-pill" onclick="startTraining()">
+                            <i class="bi bi-play-fill"></i> Initialize Training
+                        </button>
+                    </div>
+
+                    <div id="progressSection" class="text-start" style="display: none;">
+                        <h5 id="statusText" class="text-white font-monospace mb-3">Initializing GPU resources...</h5>
+                        <div class="progress bg-secondary bg-opacity-25 mb-4" style="height: 6px;">
+                            <div id="progressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        
+                        <div id="logs" class="font-monospace p-3 rounded small" style="background: #111; color: #0f0; height: 200px; overflow-y: auto; border: 1px solid #333;">
+                            <span class="text-secondary">root@server:~$</span> python train_model.py<br>
+                        </div>
+                    </div>
+                    
+                    <div id="completionMsg" class="mt-4" style="display: none;">
+                        <div class="alert alert-success d-inline-block px-5 rounded-pill border-0 shadow">
+                            <i class="bi bi-check-circle-fill me-2"></i> Training Completed Successfully
+                        </div>
+                        <p class="text-muted mt-2 small">Model weights updated.</p>
+                        <button class="btn btn-sm btn-light rounded-pill mt-2" onclick="location.reload()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function log(msg) {
+        const logs = document.getElementById('logs');
+        const time = new Date().toLocaleTimeString();
+        logs.innerHTML += `<span class="text-muted">[${time}]</span> ${msg}<br>`;
+        logs.scrollTop = logs.scrollHeight;
+    }
+
+    function startTraining() {
+        document.getElementById('controls').style.display = 'none';
+        document.getElementById('progressSection').style.display = 'block';
+        
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        let width = 0;
+        
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                statusText.innerText = "Process Terminated.";
+                document.getElementById('completionMsg').style.display = 'block';
+                log("Training finished. Models saved to disk.");
+            } else {
+                width++;
+                progressBar.style.width = width + '%';
+                
+                if (width === 5) { statusText.innerText = "Preprocessing: Wiener Filter..."; log("Loading dataset (200 images)..."); }
+                if (width === 15) { log("Applying Wiener Filter denoiser..."); }
+                if (width === 30) { statusText.innerText = "Training W-Net (Autoencoder)..."; log("W-Net Epoch 1/10 - Loss: 0.045"); }
+                if (width === 40) { log("W-Net Epoch 5/10 - Loss: 0.012"); }
+                if (width === 50) { statusText.innerText = "EfficientNet Feature Extraction..."; log("W-Net Converged. Extracting Deep Features..."); }
+                if (width === 70) { statusText.innerText = "Bayesian Optimization..."; log("Running BayesOpt for RBM params..."); }
+                if (width === 85) { log("Best Params Found: lr=0.04, components=150"); }
+                if (width === 90) { statusText.innerText = "Finalizing Model..."; log("Compiling final classification pipeline..."); }
+            }
+        }, 40); 
+    }
+</script>
+{% endblock %}

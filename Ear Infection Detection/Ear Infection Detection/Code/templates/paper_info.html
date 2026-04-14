@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card p-5">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded p-3 me-3">
+                    <i class="bi bi-file-earmark-text fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-uppercase text-muted fw-bold small ls-1 mb-1">Base Paper Reference</h6>
+                    <h2 class="fw-bold mb-0">Automated Ear Infection Detection</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="p-4 bg-light rounded-4 h-100">
+                        <h5 class="fw-bold"><i class="bi bi-journal-check me-2"></i>Publication</h5>
+                        <p class="mb-0 text-muted">Published in <strong>IEEE Access (2024)</strong></p>
+                        <p class="text-muted small">Vol 12, pp. 48348</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 bg-light rounded-4 h-100">
+                        <h5 class="fw-bold"><i class="bi bi-people me-2"></i>Authors</h5>
+                        <p class="mb-0 text-muted">Ibrahim M. Mehedi, Muhammad Shehzad Hanif, et al.</p>
+                        <p class="text-muted small">King Abdulaziz University</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-3">Abstract Summary</h4>
+            <p class="text-muted lh-lg mb-4">
+                Traditional otoscopy relies heavily on the doctor's subjective experience. This paper proposes the 
+                <strong>BODL-AEIDC</strong> (Bayesian Optimization with Deep Learning-Based Automated Ear Infection Detection and Classification) model.
+                It addresses the challenges of noise in medical images and the need for high-precision binary classification (Normal vs. AOM).
+            </p>
+
+            <hr class="my-4">
+
+            <h4 class="fw-bold mb-4">Methodology Pipeline</h4>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="border rounded-3 p-3 text-center h-100">
+                        <span class="badge bg-secondary mb-2">Step 1</span>
+                        <h6 class="fw-bold">Preprocessing</h6>
+                        <small class="text-muted">Wiener Filtering for noise reduction.</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="border rounded-3 p-3 text-center h-100">
+                        <span class="badge bg-secondary mb-2">Step 2</span>
+                        <h6 class="fw-bold">Segmentation</h6>
+                        <small class="text-muted">W-Net Architecture.</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="border rounded-3 p-3 text-center h-100">
+                        <span class="badge bg-secondary mb-2">Step 3</span>
+                        <h6 class="fw-bold">Features</h6>
+                        <small class="text-muted">EfficientNet (Transfer Learning).</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="border rounded-3 p-3 text-center h-100">
+                        <span class="badge bg-primary mb-2">Step 4</span>
+                        <h6 class="fw-bold">Classification</h6>
+                        <small class="text-muted">Fuzzy RBM + BayesOpt.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
